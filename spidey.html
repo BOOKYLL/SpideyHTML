@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+
+<head>
+    <title>Spider-Man Page</title>
+    <style>
+        body { 
+            font-family: sans-serif; 
+            background: #f4f4f4; 
+            padding: 20px; 
+            overflow-x: hidden;
+        }
+        
+        .nav { 
+            background: #e6ecf5; 
+            padding: 15px; 
+            margin-bottom: 20px; 
+            position: sticky; 
+            top: 0; 
+            z-index: 1000; 
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .nav a { 
+            margin-left: 15px; 
+            text-decoration: none; 
+            color: #333; 
+            padding: 5px 10px;
+            transition: all 0.3s ease;
+        }
+        .nav a:hover { 
+            background: #cbd5e1; 
+            border-radius: 10px; 
+        }
+        
+        .container { 
+            background: #fff; 
+            border: 1px solid #ccc; 
+            padding: 20px; 
+            display: flex; 
+            gap: 20px;
+        }
+        .main { 
+            flex: 2; 
+            position: relative;
+        }
+        .sidebar { 
+            flex: 1; 
+            background: #f9f9f9; 
+            border: 1px solid #ddd; 
+            padding: 15px; 
+            height: fit-content;
+        }
+        
+        h2 { 
+            color: #333; 
+            border-bottom: 2px solid #85af5d; 
+            padding-bottom: 5px; 
+        }
+        
+        input[type="text"], input[type="email"], input[type="password"], textarea { 
+            background: #ffffdd; 
+            border: 1px solid #ccc; 
+            padding: 6px; 
+            margin-bottom: 10px; 
+            width: 95%; 
+        }
+        .btn { 
+            background: #85af5d; 
+            color: white; 
+            border: none; 
+            padding: 8px 16px; 
+            cursor: pointer; 
+            font-weight: bold; 
+            border-radius: 4px; 
+            display: inline-block; 
+            text-decoration: none; 
+        }
+        .btn:hover { background: #6e944d; }
+        
+        .ad-container { display: flex; gap: 5px; margin-top: 10px; }
+        .ad { background: #85af5d; color: white; padding: 20px; flex: 1; text-align: center; font-weight: bold; text-decoration: none; display: block; }
+        .ad:hover { opacity: 0.9; }
+
+        .auth-wrapper { 
+            max-width: 600px; 
+            margin: 20px auto; 
+            padding: 3px; 
+            background: linear-gradient(135deg, #ca3e3e, #2e5b9a); 
+            border-radius: 8px; 
+        }
+        .auth-container { background: #fff; padding: 30px; border-radius: 6px; text-align: center; }
+        
+        details { background: #f4f4f4; padding: 10px; margin: 10px 0; border-radius: 4px; text-align: left; }
+        summary { font-weight: bold; cursor: pointer; color: #2e5b9a; outline: none; }
+        
+
+        #home-board, #about-board, #contact-board {
+            display: none;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        #home-board {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        #home:target ~ .container #home-board,
+        #about:target ~ .container #about-board,
+        #contact:target ~ .container #contact-board {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        #about:target ~ .container #home-board,
+        #contact:target ~ .container #home-board {
+            display: none;
+            opacity: 0;
+        }
+
+        
+        #home:target ~ .nav a[href="#home"],
+        #about:target ~ .nav a[href="#about"],
+        #contact:target ~ .nav a[href="#contact"] {
+            background: #cbd5e1;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+
+    <div id="home"></div>
+    <div id="about"></div>
+    <div id="contact"></div>
+
+    <div class="nav">
+        <strong>|| SpideySite</strong>
+        <span style="float: right;">
+            <a href="#home">Home Portal</a>
+            <a href="#about">About Spidey</a>
+            <a href="#contact">Contact Hub</a>
+        </span>
+    </div>
+
+    <div class="container">
+        
+        <div class="main">
+            
+            <div id="home-board">
+                <div class="auth-wrapper">
+                    <div class="auth-container">
+                        <h2>Welcome to the Spider-Net Portal!</h2>
+                        <p>Before you can safely report local emergencies, browse underground Midtown High drama, or submit details directly to our favorite wall crawler, J. Jonah Jameson requires all users to authenticate. Use the drop down logs below to sign up for a web identity or log into an existing S.H.I.E.L.D. or civilian clearance profile.</p>
+                        
+                        <details open>
+                            <summary> Log In to Existing Identity</summary>
+                            <form action="#about" style="margin-top: 15px;">
+                                <p>Web-Email:<br> <input type="email" required placeholder="peter.parker@dailybugle.com"></p>
+                                <p>Secret Password:<br> <input type="password" required placeholder="••••••••"></p>
+                                <button type="submit" class="btn">Swing In & Continue</button>
+                            </form>
+                        </details>
+
+                        <details>
+                            <summary> Create New Web-Profile</summary>
+                            <form action="#about" style="margin-top: 15px;">
+                                <p>Codename / Alias:<br> <input type="text" required placeholder="e.g., UltimateGwen"></p>
+                                <p>Contact Email:<br> <input type="email" required placeholder="you@example.com"></p>
+                                <p>Create Password:<br> <input type="password" required placeholder="Min 8 characters"></p>
+                                <button type="submit" class="btn" style="background:#2e5b9a;">Register Identity</button>
+                            </form>
+                        </details>
+                    </div>
+                </div>
+            </div>
+
+            <div id="about-board">
+                <h2>Spidey</h2>
+                <img src="https://reactormag.com/wp-content/uploads/2014/12/406px-SpiderMan0001.jpg" style="float: left; width: 120px; height: 100px; border: 1px solid #ccc; margin-right: 15px; object-fit: cover;">
+
+                <p>Bitten by a radioactive spider and gifted with spectacular superpowers, Peter Parker's life changed forever in an instant. He spent grueling years mastering his heightened reflexes, superhuman strength, and that incredible, tingling spider-sense that warns him of incoming pumpkin bombs or rogue traffic. He fights crime daily across the dizzying skylines of New York City, swinging between skyscrapers on customformulated fluid networks. Now, with the launch of this incredible digital hub, you can tap into his grid and call him anytime you spot trouble down in Hell's Kitchen or out in Queens. Just remember the immortal words that anchor his entire crusade,'"with great power comes great responsibility". He doesn't take days off, he doesn't charge a single cent for saving the city, and he definitely won't let down the regular citizens who just need a helping hand when the super villains start tearing up the streets.</p>
+
+                <h2>Spider-Man</h2>
+                <img src="https://preview.redd.it/spooderman-v0-2ros5w3izi3g1.jpeg?width=640&crop=smart&auto=webp&s=a992ffa7ab522f956f1a4eccb2fe4bcf6836a136" alt="Spider-Man" style="float: left; width: 120px; height: 100px; border: 1px solid #ccc; margin-right: 15px; object-fit: cover;">
+                <p>The friendly menace at least according to the daily aggressive front page headlines of the Daily Bugle is a hero that can help you with all kinds of everyday things, just definitely not villainous intentions or global domination schemes. Whether you need an elderly lady guided safely across a chaotic Manhattan intersection, a lost cat rescued from a terrifyingly tall oak tre in Central Park, or someone to web up a group of high tech bank robbers until the NYPD arrives on the scene, he's your guy. Just don't ask him to break any local laws, steal experimental Oscorp technology, or help you sneak out past your weekend curfew. He's trying his absolute best to fix his public reputation, despite J. Jonah Jameson constantly screaming into microphones that he's a menace to society. He's just a neighborhood hero looking out for the little guys.</p>
+                <div style="clear: both;"></div>
+            </div>
+
+            <div id="contact-board">
+                <h2>Fill it Out</h2>
+                <p>Send an direct encryption network packet straight into Peter's headset. Keep your field coordinates brief!</p>
+                <form action="mailto:speedyspider@gmail.com" method="post" enctype="text/plain">
+                    <p>Your Name:<br> <input type="text" name="Name" required></p>
+                    <p>Your e-mail:<br> <input type="email" name="Email" required></p>
+                    <p>Comments:<br><textarea name="Comments" rows="4" cols="40" required></textarea></p>
+                    <p><button type="submit" class="btn">Submit to Spidey</button></p>
+                </form>
+            </div>
+
+        </div>
+
+        <div class="sidebar">
+            <div style="background:#eaeaea; text-align:center; font-weight:bold; padding:2px;">Main Sidebar</div>
+            <p>Take a look at Spidey's biggest Fans.</p>
+            <ul>
+                <li><a href="https://www.marvel.com/articles" target="_blank" rel="noopener">Daily Bugle News</a></li>
+                <li><a href="https://www.marvel.com/characters/green-goblin-norman-osborn" target="_blank" rel="noopener">Oscorp Files</a></li>
+                <li><a href="https://www.marvel.com/characters/spider-man-peter-parker" target="_blank" rel="noopener">Web Formula</a></li>
+            </ul>
+            
+            <form action="https://www.google.com/search" method="get" target="_blank">
+                <p>
+                    <input type="hidden" name="q" value="site:marvel.com spider-man">
+                    <input type="text" name="q" size="12" placeholder="Search Marvel..."> 
+                    <input type="submit" value="Search" style="cursor: pointer;">
+                </p>
+            </form>
+            
+            <p>Advertisements:</p>
+            <div class="ad-container">
+                <a href="https://www.marvel.com" target="_blank" class="ad">BUY WEBS</a>
+                <a href="https://www.marvel.com" target="_blank" class="ad">SUIT UP</a>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
